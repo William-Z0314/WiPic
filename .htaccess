@@ -1,0 +1,49 @@
+# ============================================================
+# Wi-Pic 图床 根 .htaccess
+# ============================================================
+
+# 启用 URL 重写（如有需要）
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# 安全响应头（应用到所有响应）
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    Header unset X-Powered-By
+
+    # HSTS（仅 HTTPS）
+    <If "%{HTTPS} == 'on'">
+        Header set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+    </If>
+
+    # CSP 默认值（页面）— 单独文件可覆盖
+    <FilesMatch "\.(html|htm|php)$">
+        Header set Content-Security-Policy "default-src 'self'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'"
+    </FilesMatch>
+</IfModule>
+
+# 阻断敏感目录与文件
+<IfModule mod_alias.c>
+    RedirectMatch 403 ^/data/.*$
+    RedirectMatch 403 ^/config/.*$
+    RedirectMatch 403 ^/scripts/.*$
+    RedirectMatch 403 ^/INSTALL_CREDENTIALS\.txt$
+</IfModule>
+
+# 禁止访问隐藏文件
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# 禁止常见可执行文件后缀通过
+<FilesMatch "(?i)\.(env|ini|log|sql|sqlite|sqlite3|bak|backup|swp|swo|vim)$">
+    Require all denied
+</FilesMatch>
+
+# 关闭目录索引
+Options -Indexes -ExecCGI

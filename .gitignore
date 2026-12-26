@@ -1,0 +1,37 @@
+# 运行时数据与凭证
+data/
+uploads/
+*.db
+*.db-wal
+*.db-shm
+INSTALL_CREDENTIALS.txt
+
+# 临时/维护脚本
+scripts/
+clean_functions.php
+clean_functions.ps1
+clean_functions2.php
+clean_output.txt
+cleanup_git.ps1
+remove_admin_sections.ps1
+remove_files.ps1
+remove_sections.ps1
+copy_project.ps1
+copy_back.ps1
+restore_files.php
+test_copy.php
+index_modified.php
+
+# 编辑器/系统与本地工作目录
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.trae/
+.codegraph/
+.projectmem/
+
+# 环境与日志
+.env
+.env.*
+*.log
